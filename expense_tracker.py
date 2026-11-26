@@ -24,6 +24,26 @@ def show_total():
     print(f"Total: {total:.2f}")
 
 
+
+def delete_expense():
+    if not expenses:
+        print("No expenses to delete.")
+        return
+    for number, expense in enumerate(expenses, start=1):
+        print(f"{number}. {expense['description']}")
+    choice = input("Expense number to delete: ")
+    if not choice.isdigit():
+        print("Invalid expense number.")
+        return
+    index = int(choice) - 1
+    if 0 <= index < len(expenses):
+        removed = expenses.pop(index)
+        print(f"Deleted: {removed['description']}")
+    else:
+        print("Invalid expense number.")
+
+
+
 def main():
     while True:
         print("\n--- Expense Tracker ---")
@@ -31,6 +51,7 @@ def main():
         print("2. Show expenses")
         print("3. Show total")
         print("4. Quit")
+        print("5. Delete an expense")
         choice = input("Choice: ")
 
         if choice == "1":
@@ -41,6 +62,8 @@ def main():
             show_total()
         elif choice == "4":
             break
+        elif choice == "5":
+            delete_expense()
         else:
             print("Invalid choice.")
 
